@@ -1,0 +1,61 @@
+/* 흑서방사주 앱(안드로이드) 화면 보정 */
+html.app, html.app body { -webkit-tap-highlight-color: transparent; }
+/* 입력 화면: 팝업 크기 제한 풀기 */
+html.app body.popup { width: auto; max-width: 560px; margin: 0 auto; min-height: 100vh; max-height: none; overflow: visible; font-size: 15px; }
+html.app body.popup .brand { padding-top: 22px; }
+html.app body.popup .brand h1 { font-size: 24px; }
+html.app body.popup input[type=text], html.app body.popup input[type=password], html.app body.popup select { font-size: 16px; }
+html.app body.popup .chips button { font-size: 14px; padding: 8px 13px; }
+html.app body.popup .seg button { font-size: 15px; padding: 10px; }
+html.app body.popup .field > label { font-size: 14px; }
+html.app body.popup .muted { font-size: 13.5px; }
+html.app body.popup .pray { font-size: 19px; padding: 17px; position: sticky; bottom: 12px; z-index: 5; }
+html.app body.popup .screen { padding-bottom: 28px; }
+/* 결과 화면 */
+html.app .topbar { padding: 10px 14px; gap: 8px; }
+html.app .tb-brand { font-size: 15px; }
+html.app main { padding: 0 14px 110px; }
+@media (max-width: 760px) {
+  html.app .hero h1 { font-size: 32px; }
+  html.app .hero-id { gap: 14px; }
+  html.app .ball.xl { width: 92px; height: 92px; }
+  html.app .ball.xl .b-h { font-size: 36px; }
+  html.app .sec { padding-top: 48px; }
+  html.app .sec-title { font-size: 30px; }
+  html.app .card { padding: 20px 18px; border-radius: 16px; }
+  html.app .core { padding: 28px 18px; }
+  html.app .core-head { font-size: 25px; }
+  html.app .core-body { font-size: 16px; }
+  html.app .dgrid .dc .dn { font-size: 14px; }
+  html.app .dgrid .dc .ds { display: none; }
+  html.app .dgrid .center .cn { font-size: 18px; }
+  html.app .dgrid .center .cd { font-size: 13px; margin: 2px 0 6px; }
+  html.app .dgrid .center .cx { font-size: 12px; }
+  html.app .rank .ri { grid-template-columns: 26px 70px 1fr 44px; gap: 8px; padding: 10px 12px; }
+  html.app .tl-when { font-size: 24px; } html.app .tl-date { font-size: 17px; }
+  html.app .timeline { padding-left: 40px; }
+  html.app .period { grid-template-columns: 1fr; gap: 6px; }
+  html.app .pair .heart .hs { font-size: 54px; }
+  html.app .pair-title { font-size: 23px; }
+  html.app .modal { padding: 0; align-items: flex-end; }
+  html.app .modal-box { border-radius: 22px 22px 0 0; max-height: 92vh; padding: 28px 20px; }
+  html.app .fab { right: 14px; bottom: 16px; }
+  html.app .chat { left: 0; right: 0; bottom: 0; width: auto; height: 100%; border-radius: 0; border: 0; }
+  html.app .bub { font-size: 15px; }
+  html.app .chat-input textarea { font-size: 16px; }
+  html.app .omen { padding: 18px; }
+  html.app .omen h4 { font-size: 20px; }
+}
+
+/* 기준연도 선택 */
+@media (max-width: 760px) { html.app .year-sel { font-size: 13px; padding: 5px 4px; max-width: 150px; } html.app .tb-brand { display: none; } }
+
+/* 웹앱: 홈 화면 추가 안내 */
+.install-tip { position: relative; margin: 10px 14px 0; padding: 11px 34px 11px 14px; border-radius: 12px; background: rgba(217,178,111,.12); border: 1px solid rgba(217,178,111,.5); color: #eceaf6; font-size: 13.5px; line-height: 1.6; }
+.install-tip b { color: #f2d49b; }
+.install-tip small { color: #9a9cb8; }
+.install-tip .ios-share { display: inline-block; padding: 0 6px; border: 1px solid #f2d49b; border-radius: 6px; color: #f2d49b; font-size: 12px; }
+.install-tip button { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: #9a9cb8; font-size: 18px; cursor: pointer; }
+/* 아이폰 아래쪽 홈 막대 피하기 */
+html.app .chat-input { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+html.app .fab { bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); }

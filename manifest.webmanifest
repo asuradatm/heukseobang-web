@@ -1,0 +1,16 @@
+{
+  "name": "흑서방사주",
+  "short_name": "흑서방사주",
+  "description": "붓끝으로 읽는 당신의 운명. 만세력, 영역별 운세, 주의 시기, 신살, 궁합까지.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070915",
+  "theme_color": "#0a0c1a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

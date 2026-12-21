@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c1a">
+  <title>흑서방사주 · 붓끝으로 읽는 당신의 운명</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="lib/platform.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="흑서방사주">
+  <script src="lib/webapp.js"></script>
+</head>
+<body class="popup">
+  <div class="stars"></div>
+
+  <header class="brand">
+    <img src="icons/icon48.png" alt="" class="brand-icon">
+    <div>
+      <h1>흑서방사주</h1>
+      <p>붓끝으로 읽는 당신의 운명</p>
+    </div>
+    <button id="btn-settings" class="icon-btn hidden" title="설정" aria-label="설정">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <!-- 1단계: API 키 -->
+  <section id="screen-key" class="screen hidden">
+    <div class="card">
+      <div class="step">STEP 1</div>
+      <h2>Claude API 키를 넣어 주세요</h2>
+      <p class="muted">키를 넣으면 Claude가 직접 쓰는 <b>AI 심층 풀이</b>와 <b>질문 상담</b>이 열려요. 키가 없어도 만세력과 기본 풀이는 볼 수 있어요. 키는 이 기기에만 저장되고 Anthropic 서버로만 전송돼요.</p>
+      <div class="key-input">
+        <input id="key" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+        <button id="key-toggle" class="ghost" type="button">보기</button>
+      </div>
+      <div id="key-msg" class="msg"></div>
+      <button id="btn-key" class="primary">키 확인하기</button>
+      <button id="btn-skip" class="skip">API 없이 기본 풀이로 볼게요</button>
+      <a class="help" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">API 키는 어디서 받나요? →</a>
+    </div>
+  </section>
+
+  <!-- 2단계: 정보 입력 -->
+  <section id="screen-form" class="screen hidden">
+    <div class="mode-line" id="mode-line"></div>
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <label>성별</label>
+        <div class="seg" data-name="gender">
+          <button type="button" data-v="M" class="on">남자</button>
+          <button type="button" data-v="F">여자</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="name">이름</label>
+        <input id="name" type="text" maxlength="12" placeholder="홍길동" required>
+      </div>
+
+      <div class="field">
+        <label>태어난 날짜</label>
+        <div class="row">
+          <div class="seg small" data-name="calendar">
+            <button type="button" data-v="solar" class="on">양력</button>
+            <button type="button" data-v="lunar">음력</button>
+          </div>
+          <label class="check" id="leap-wrap">
+            <input type="checkbox" id="leap" disabled> 윤달
+          </label>
+        </div>
+        <div class="row date">
+          <select id="year"></select><span>년</span>
+          <select id="month"></select><span>월</span>
+          <select id="day"></select><span>일</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>태어난 시간</label>
+        <div class="row">
+          <select id="hour"></select><span>시</span>
+          <select id="minute"></select><span>분</span>
+          <label class="check"><input type="checkbox" id="time-unknown"> 모름</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ref-year">어느 해 운세를 볼까요?</label>
+        <select id="ref-year"></select>
+      </div>
+
+      <div class="field">
+        <label>연애 상태</label>
+        <div class="chips" data-name="love">
+          <button type="button">솔로예요</button>
+          <button type="button">짝사랑/썸</button>
+          <button type="button">애인 있어요</button>
+          <button type="button">재회 원해요</button>
+          <button type="button">결혼했어요</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>직업</label>
+        <div class="chips" data-name="job">
+          <button type="button">학생이에요</button>
+          <button type="button">구직 중이에요</button>
+          <button type="button">직장인이에요</button>
+          <button type="button">사업해요</button>
+          <button type="button">프리랜서예요</button>
+          <button type="button">잠깐 쉬고 있어요</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>궁합도 볼래요 <small class="opt">(선택)</small></label>
+        <div id="people"></div>
+        <div class="add-row">
+          <button type="button" class="add" id="add-partner">+ 연인·배우자</button>
+          <button type="button" class="add" id="add-child">+ 자녀</button>
+        </div>
+      </div>
+
+      <div id="form-msg" class="msg"></div>
+      <button type="submit" class="pray">
+        <span>비나이다, 비나이다</span>
+      </button>
+    </form>
+
+    <div id="recent" class="recent hidden">
+      <div class="recent-title">최근 본 사주</div>
+      <div id="recent-list"></div>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="screen-settings" class="screen hidden">
+    <div class="card">
+      <h2>설정</h2>
+      <div class="field">
+        <label>등록된 API 키</label>
+        <div class="saved-key" id="saved-key"></div>
+      </div>
+      <div class="field" id="model-field">
+        <label for="model">풀이에 쓸 모델</label>
+        <select id="model"></select>
+        <p class="muted tiny">Sonnet은 빠르고 저렴해요. Opus는 더 깊이 있지만 느리고 비용이 높아요.</p>
+      </div>
+      <div class="field">
+        <label>시간 보정</label>
+        <label class="check"><input type="checkbox" id="opt-corr" checked> 한국 지방시 보정 (-30분)</label>
+        <label class="check"><input type="checkbox" id="opt-zi"> 야자시 적용 (23시부터 다음 날로 봄)</label>
+      </div>
+      <div class="btns">
+        <button id="btn-back" class="primary">완료</button>
+        <button id="btn-reset-key" class="danger">키 삭제·다시 등록</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="lib/engine.js"></script>
+  <script src="lib/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
