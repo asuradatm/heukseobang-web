@@ -262,3 +262,11 @@ button { touch-action: manipulation; }
 .ends { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .ends b { color: var(--gold2); font-weight: 500; }
 .slot { white-space: nowrap; line-height: 1.2; } .mo { font-style: normal; } .slim .mo { display: none; } .slim .slot { font-size: 13px; }
+
+/* 깊은 풀이 */
+.answer { text-align: center; margin-top: 18px; } .answer small { display: block; font-size: 14.5px; color: var(--muted); }
+.answer b { font-family: var(--serif); font-size: 23px; line-height: 1.5; color: var(--neon); text-wrap: balance; }
+.line p + p { margin-top: 8px; } .line .h + p { margin-top: 2px; }
+.line .scene { padding: 12px 14px; border-radius: 12px; background: rgba(139, 124, 255, .11); }
+.line .link2 { font-size: 15px; color: #cfcde4; } .link2 b { color: var(--purple2); font-weight: 700; margin-right: 4px; }
+.look > div { margin-top: 16px; } .look h4 { font-size: 17.5px; color: var(--gold2); } .look .desc { margin-top: 16px; font-size: 14px; }

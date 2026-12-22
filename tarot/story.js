@@ -188,5 +188,5 @@ T혼자 짊어진 무거운 짐|짐을 나누고 내려놓는 지혜
     const p4 = [say(g.end[es >= 78 ? 0 : es >= 66 ? 1 : 2], now, { W: R.th.ab ? (R.axes[0].score >= R.axes[1].score ? R.axes[0].name : R.axes[1].name) : '' })];
     return { head: say(g.head, now), para: [p1, p2, p3, p4].map(x => x.join(' ')).filter(Boolean) };
   }
-  return { build, T };
+  return { build, T, group: id => MAP[id][0] };
 })();

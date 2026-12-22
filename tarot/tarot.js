@@ -198,7 +198,7 @@
       el.innerHTML = '<div class="wait"><img src="icons/icon192.png" alt=""><p>흑서방이 카드를 읽고 있어요</p></div>';
       await wait(1500); if (my !== run) return;
     }
-    const R = Reading.build(st), T = R.colorTone, S = Story.build(R, st), at = R.th.year ? 2 : 3;   // 카드 이야기 뒤에 사람 이야기를 끼워요
+    const R = Reading.build(st), T = R.colorTone, S = Story.build(R, st), X = Deep.build(R, st, Story.group(R.th.id)), at = R.th.year ? 2 : 3;   // 카드 이야기 뒤에 사람 이야기를 끼워요
     let C = null;
     if (withSaju()) try { C = Combo.build(R, Combo.saju(P, sajuOpts, R.flowStart, R.year)); } catch (e) { console.warn('[흑서방] 사주 겹치기 실패', e); }
     const ord = ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']; let ch = 0; const chap = () => `<p class="chapter">${ord[ch++]} 번째 이야기</p>`;
@@ -231,7 +231,9 @@
       </section>
 
       <section class="sec">${chap()}<h2>흑서방의 <em>전체 해석</em></h2>
-        <div class="card">${R.lines.map((l, i) => `<div class="line"><h4>${i + 1}. ${esc(l.title)}</h4><p class="h">${esc(l.head)}</p><p>${l.text} ${l.tail}</p></div>`).join('')}</div>
+        <div class="answer"><small>결론부터 말씀드리면</small><b>${esc(X.answer)}</b></div>
+        <div class="card">${R.lines.map((l, i) => `<div class="line"><h4>${i + 1}. ${esc(l.title)}</h4><p class="h">${esc(l.head)}</p><p>${l.text}</p><p class="scene">${X.lines[i].scene}</p>${l.tail ? `<p>${l.tail}</p>` : ''}${X.lines[i].link ? `<p class="link2"><b>앞 카드와 이어 보면</b> ${X.lines[i].link}</p>` : ''}</div>`).join('')}</div>
+        ${X.look.length ? `<div class="card look"><h3>조금 더 들여다보면</h3>${X.look.map(l => `<div><h4>${l.h}</h4><p>${l.t}</p></div>`).join('')}${['couple', 'again', 'family', 'people'].includes(Story.group(R.th.id)) ? '<p class="desc" style="text-align:left">다른 사람의 마음은 카드가 비춰 주는 가능성이에요. 직접 나누는 말 한마디가 가장 정확해요.</p>' : ''}</div>` : ''}
         <div class="card total"><h3>종합해서 말씀드리면</h3>${R.para.slice(0, at).map(p => `<p>${esc(p)}</p>`).join('')}<div class="story"><h3>${esc(S.head)}</h3>${S.para.map(p => `<p>${esc(p)}</p>`).join('')}</div>${R.para.slice(at).map(p => `<p>${esc(p)}</p>`).join('')}</div>${R.th.note ? `<p class="note">${R.th.note}</p>` : ''}
       </section>
       ${C ? comboCard(C, chap(), T) : ''}
@@ -253,7 +255,7 @@
     el.querySelectorAll('.row a, .mapg a').forEach(a => a.onclick = e => { e.preventDefault(); $(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
     $('again').onclick = () => { st = { theme: st.theme, pid: st.pid, me: st.me, you: st.you, a: st.a, b: st.b, wish: st.wish }; go('prep'); };
     $('copy').onclick = async () => {
-      const txt = `흑서방타로 ${R.th.name} ${(C || R).total}점\n“${R.title}”\n\n${R.lines.map(l => `[${l.title}] ${l.text}`).join('\n')}\n\n${[...R.para.slice(0, at), S.head, ...S.para, ...R.para.slice(at)].join('\n\n')}\n\n${C ? `[사주와 겹쳐 보면] ${C.gist} ${C.fill}\n${C.when.map(w => `${w.tag}: ${w.date}${w.days.length ? ` (${w.days.join(', ')})` : ''}`).join('\n')}\n${C.last}\n\n` : ''}${R.when.map(w => `${w.tag}: ${w.date}`).join('\n')}`;
+      const txt = `흑서방타로 ${R.th.name} ${(C || R).total}점\n“${R.title}”\n\n결론: ${X.answer}\n\n${R.lines.map((l, i) => `[${l.title}] ${l.text} ${X.lines[i].scene}`).join('\n\n')}${X.look.length ? '\n\n' + X.look.map(l => `${l.h}: ${l.t}`).join('\n') : ''}\n\n${[...R.para.slice(0, at), S.head, ...S.para, ...R.para.slice(at)].join('\n\n')}\n\n${C ? `[사주와 겹쳐 보면] ${C.gist} ${C.fill}\n${C.when.map(w => `${w.tag}: ${w.date}${w.days.length ? ` (${w.days.join(', ')})` : ''}`).join('\n')}\n${C.last}\n\n` : ''}${R.when.map(w => `${w.tag}: ${w.date}`).join('\n')}`;
       try { await navigator.clipboard.writeText(txt); $('copy').textContent = '복사했어요'; } catch { $('copy').textContent = '이 브라우저에서는 복사가 막혀 있어요'; }
     };
     if (!C) offerSaju(el);
@@ -299,9 +301,10 @@
         const k = $('ai-key')?.value.trim();
         if ($('ai-key')) { if (!k) throw new Error('API 키를 먼저 넣어 주세요.'); const models = await HSApi.validateKey(k); await chrome.storage.local.set({ apiKey: k, models, model: HSApi.pickModel(models) }); $('ai-key').remove(); }
         b.textContent = '흑서방이 붓을 드는 중…';
-        const text = await HSApi.stream({ maxTokens: 3500, system: `당신은 '흑서방'이라는 이름의 타로 상담가입니다. 유니버셜 웨이트 계열 78장의 상징을 근거로, 따뜻하고 친근한 존댓말(~해요)로 풀이합니다.
+        const text = await HSApi.stream({ maxTokens: 7000, system: `당신은 '흑서방'이라는 이름의 타로 상담가입니다. 유니버셜 웨이트 계열 78장의 상징을 근거로, 따뜻하고 친근한 존댓말(~해요)로 풀이합니다.
 원칙: 주어진 카드, 정방향·역방향, 자리, 점수, 운때 날짜를 바꾸거나 새로 만들지 마세요. 카드 사이의 관계(슈트, 숫자, 인물의 시선, 흐름)를 읽어 하나의 이야기로 이어 주세요. 좋은 점과 조심할 점을 균형 있게, 겁주지 말고 대비책과 함께 말하세요. 구체적인 금액, 질병 진단, 사망·사고 예언은 하지 마세요. 상대방의 마음은 단정하지 말고 카드가 보여 주는 가능성으로 말하세요.
-형식: '## 소제목' 4개(카드들이 하는 이야기 / 가장 중요한 두 장 / 언제 어떻게 움직일까 / 흑서방의 한마디)와 문단만 쓰세요. 목록과 이모지는 쓰지 마세요.`, messages: [{ role: 'user', content: Reading.toText(R, st) + (C ? `\n\n[함께 볼 사주]\n${sajuText(C)}\n사주 ${C.D.key} ${C.D.score}점, 용신 ${C.EL[C.yong]}\n[겹치는 때]\n${C.when.map(w => `- ${w.tag}: ${w.date} ${w.days.join(', ')}`).join('\n')}\n\n사주와 카드가 같은 말을 하는 곳, 다른 말을 하는 곳을 짚어 함께 풀이해 주세요.` : '') + '\n\n이 판을 깊이 풀이해 주세요.' }],
+말하는 방식: 마주 앉은 사람에게 카드를 짚어 가며 이야기하듯 풀어 주세요. 결론을 먼저 말하고, 까닭을 카드로 보여 주세요. 카드 뜻만 나열하지 말고 '답장을 썼다 지우는 모습'처럼 생활 속 장면으로 바꿔 말하세요. 겉으로 보이는 모습과 속마음을 나누어 보고, 앞뒤 카드가 어떻게 이어지는지 말해 주세요. 특정 유튜버나 실제 상담가의 말투나 유행어를 흉내 내지 마세요.
+형식: '## 소제목' 6개(결론부터 / 지금 두 사람 또는 지금 상황 / 겉모습과 속마음 / 가장 중요한 카드 두 장 / 언제 어떻게 움직일까 / 흑서방의 한마디)와 문단만 쓰세요. 소제목마다 두세 문단으로 넉넉하게 쓰고, 목록과 이모지는 쓰지 마세요.`, messages: [{ role: 'user', content: Reading.toText(R, st) + (C ? `\n\n[함께 볼 사주]\n${sajuText(C)}\n사주 ${C.D.key} ${C.D.score}점, 용신 ${C.EL[C.yong]}\n[겹치는 때]\n${C.when.map(w => `- ${w.tag}: ${w.date} ${w.days.join(', ')}`).join('\n')}\n\n사주와 카드가 같은 말을 하는 곳, 다른 말을 하는 곳을 짚어 함께 풀이해 주세요.` : '') + '\n\n이 판을 깊이 풀이해 주세요.' }],
           onText: t => { if (my === run) $('ai-out').innerHTML = t.split(/\n+/).filter(Boolean).map(l => l.startsWith('#') ? `<h4>${esc(l.replace(/^#+\s*/, ''))}</h4>` : `<p>${esc(l.replace(/\*\*/g, ''))}</p>`).join(''); } });
         if (my !== run) return;
         if (!text) throw new Error('풀이를 받지 못했어요. 다시 시도해 주세요.');

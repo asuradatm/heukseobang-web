@@ -170,7 +170,7 @@ const Reading = (() => {
     } else if (th.year) {
       const q = [...axes].sort((a, b) => b.score - a.score);
       para.push(`계절로 보면 ${J.i(q[0].name)} ${q[0].score}점으로 가장 밝고 ${J.i(q[3].name)} ${q[3].score}점으로 가장 조용해요. ${best.pos.l}의 ${J.i(best.full)} 한 해의 꼭대기이고, ${worst.pos.l}의 ${J.eun(worst.full)} 쉬어 가라는 표시예요.`);
-    } else para.push(`처음 자리의 ${J.ro(first.full)} 시작해 ‘${end.pos.l}’ 자리의 ${J.ro(end.full)} 이어져요. ‘${first.key.split(', ')[0]}’에서 ‘${end.key.split(', ')[0]}’까지, ${diff >= 8 ? '갈수록 밝아지는 흐름이에요. 지금 힘들어도 뒤로 갈수록 풀려요.' : diff <= -8 ? '처음의 기세가 뒤로 갈수록 가라앉는 흐름이에요. 초반에 욕심내지 말고 힘을 아껴 두세요.' : '큰 굴곡 없이 이어지는 흐름이에요. 하던 대로 꾸준히 가는 게 가장 좋은 방법이에요.'}`);
+    } else para.push(`처음 자리의 ${J.ro(first.full)} 시작해 ‘${end.pos.l}’ 자리의 ${J.ro(end.full)} 이어져요. ‘${first.key.split(', ')[0]}’에서 ‘${end.key.split(', ')[0]}’까지, ${diff >= 8 ? '갈수록 밝아지는 흐름이에요. 지금 힘들어도 뒤로 갈수록 풀려요.' : diff <= -8 ? '처음의 기세가 뒤로 갈수록 가라앉는 흐름이에요. 초반에 욕심내지 말고 힘을 아껴 두세요.' : total < 67 ? '비슷한 무게가 이어지는 흐름이에요. 같은 방법을 되풀이하지 말고 한 가지만 바꿔 보세요.' : '큰 굴곡 없이 이어지는 흐름이에요. 하던 대로 꾸준히 가는 게 가장 좋은 방법이에요.'}`);
     if (!th.year) para.push(`기댈 곳은 ‘${best.pos.l}’ 자리의 ${J.ye(best.full)}. ${best.mean_} 반대로 살펴야 할 곳은 ‘${worst.pos.l}’ 자리의 ${J.ye(worst.full)}. ${worst.mean_}`);
     const hi = when.find(w => w.tone === 'high'), lo = when.find(w => w.tone === 'low');
     if (hi) para.push(`때를 묻는다면 ${J.eul(hi.date)} 보세요. ${hi.c.name}의 기운이 가장 실리는 때예요.${lo ? ` ${lo.date}에는 한 걸음 쉬어 가는 게 좋아요.` : ''}`);
