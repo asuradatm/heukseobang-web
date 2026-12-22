@@ -1,10 +1,30 @@
 // 흑서방사주 - 팝업
 const $ = s => document.querySelector(s);
-const screens = ['key', 'form', 'settings'];
+const screens = ['home', 'key', 'form', 'settings'];
+let mode = 'saju';   // saju 토정비결 | combo 토정타로
 function show(name) {
   screens.forEach(s => $(`#screen-${s}`).classList.toggle('hidden', s !== name));
   $('#btn-settings').classList.toggle('hidden', name === 'key');
+  window.scrollTo(0, 0);
 }
+
+// ---------- 진입 화면 ----------
+async function enter(m) {
+  mode = m;
+  const combo = m === 'combo';
+  $('#form-title').textContent = combo ? '토정타로' : '토정비결';
+  $('#combo-tip').classList.toggle('hidden', !combo);
+  document.querySelector('#form .pray span').textContent = combo ? '비나이다, 카드 뽑으러 가기' : '비나이다, 비나이다';
+  $('#recent').classList.toggle('combo', combo);
+  const { apiKey, skipKey } = await chrome.storage.local.get(['apiKey', 'skipKey']);
+  show(apiKey || skipKey ? 'form' : 'key');
+}
+const openPage = url => { chrome.tabs.create({ url: chrome.runtime.getURL(url) }); window.close(); };
+const comboUrl = p => `tarot.html?id=${p.id}`;
+$('#go-saju').addEventListener('click', () => enter('saju'));
+$('#go-combo').addEventListener('click', () => enter('combo'));
+$('#go-tarot').addEventListener('click', () => openPage('tarot.html'));
+$('#form-home').addEventListener('click', () => show('home'));
 
 // ---------- 공통 UI ----------
 function setupSeg(el, onChange) {
@@ -261,8 +281,7 @@ $('#form').addEventListener('submit', async e => {
   const { profiles = [] } = await chrome.storage.local.get('profiles');
   const list = [p, ...profiles.filter(x => x.id !== p.id)].slice(0, 10);
   await chrome.storage.local.set({ profiles: list, lastForm: p });
-  chrome.tabs.create({ url: chrome.runtime.getURL(`result.html?id=${p.id}&year=${p.refYear}`) });
-  window.close();
+  openPage(mode === 'combo' ? comboUrl(p) : `result.html?id=${p.id}&year=${p.refYear}`);
 });
 
 async function renderRecent() {
@@ -289,14 +308,14 @@ async function renderRecent() {
     });
     el.append(left, del);
     el.addEventListener('click', () => {
-      chrome.tabs.create({ url: chrome.runtime.getURL(`result.html?id=${p.id}${p.refYear ? `&year=${p.refYear}` : ''}`) });
-      window.close();
+      openPage(mode === 'combo' ? comboUrl(p) : `result.html?id=${p.id}${p.refYear ? `&year=${p.refYear}` : ''}`);
     });
     list.appendChild(el);
   });
 }
 
 // ---------- 설정 ----------
+let settingsFrom = 'home';
 $('#btn-settings').addEventListener('click', async () => {
   const s = await HSApi.getSettings();
   $('#saved-key').textContent = s.apiKey ? `${s.apiKey.slice(0, 10)}…${s.apiKey.slice(-4)}` : '(없음 · 기본 풀이 모드)';
@@ -311,6 +330,7 @@ $('#btn-settings').addEventListener('click', async () => {
   const { opts = {} } = await chrome.storage.local.get('opts');
   $('#opt-corr').checked = opts.solarCorrection !== false;
   $('#opt-zi').checked = !!opts.zi;
+  settingsFrom = $('#screen-home').classList.contains('hidden') ? 'form' : 'home';
   show('settings');
 });
 $('#btn-back').addEventListener('click', async () => {
@@ -318,7 +338,7 @@ $('#btn-back').addEventListener('click', async () => {
     model: $('#model').value,
     opts: { solarCorrection: $('#opt-corr').checked, zi: $('#opt-zi').checked }
   });
-  show('form');
+  show(settingsFrom);
 });
 $('#btn-reset-key').addEventListener('click', async () => {
   await chrome.storage.local.remove(['apiKey', 'models', 'model']);
@@ -329,9 +349,9 @@ $('#btn-reset-key').addEventListener('click', async () => {
 
 // ---------- 시작 ----------
 (async () => {
-  const { apiKey, skipKey, lastForm } = await chrome.storage.local.get(['apiKey', 'skipKey', 'lastForm']);
+  const { lastForm } = await chrome.storage.local.get('lastForm');
   if (lastForm) writeForm(lastForm);
   renderRecent();
   await renderModeLine();
-  show(apiKey || skipKey ? 'form' : 'key');
+  show('home');
 })();

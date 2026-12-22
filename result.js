@@ -48,6 +48,7 @@ function liftScores(list, get, set) {
   const profile = profiles.find(p => p.id === id);
   if (!profile) { showError(`사주 정보를 찾지 못했어요. ${WHERE}에서 다시 입력해 주세요.`); return; }
   state.profile = profile;
+  $('#to-tarot').href = `tarot.html?id=${profile.id}`;
   // 기준연도: 주소의 year → 저장된 값 → 올해
   const qYear = +new URLSearchParams(location.search).get('year');
   HSRef.set(qYear || profile.refYear || null);

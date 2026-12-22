@@ -32,6 +32,14 @@
     </button>
   </header>
 
+  <!-- 진입: 토정비결 / 타로 / 토정타로 -->
+  <section id="screen-home" class="screen hidden">
+    <h2 class="home-ask">무엇으로 봐 드릴까요?</h2>
+    <button type="button" class="door" id="go-saju"><span class="art"><i class="orb">命</i></span><span class="tx"><b>토정비결</b><small>타고난 사주로 보는 운명과 한 해</small></span></button>
+    <button type="button" class="door" id="go-tarot"><span class="art"><i class="tcard"></i><i class="tcard two"></i></span><span class="tx"><b>타로</b><small>손끝으로 뽑은 카드가 전하는 지금</small></span></button>
+    <button type="button" class="door both" id="go-combo"><span class="art"><i class="orb">命</i><i class="tcard two"></i></span><span class="tx"><b>토정타로</b><small>사주와 타로를 겹쳐 보고, 둘이 만나는 때를 찾아요</small></span></button>
+  </section>
+
   <!-- 1단계: API 키 -->
   <section id="screen-key" class="screen hidden">
     <div class="card">
@@ -51,6 +59,8 @@
 
   <!-- 2단계: 정보 입력 -->
   <section id="screen-form" class="screen hidden">
+    <div class="form-head"><button type="button" class="back-home" id="form-home">← 처음으로</button><b id="form-title">토정비결</b></div>
+    <p class="combo-tip hidden" id="combo-tip">사주를 먼저 적어 주시면, 이어서 카드를 뽑아요.</p>
     <div class="mode-line" id="mode-line"></div>
     <form id="form" autocomplete="off">
       <div class="field">
@@ -121,7 +131,7 @@
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="field-people">
         <label>궁합도 볼래요 <small class="opt">(선택)</small></label>
         <div id="people"></div>
         <div class="add-row">

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>흑서방타로 · 뽑는 손끝에 답이 있어요</title>
+  <meta name="claude:search" content="흑서방타로. 흑서방사주의 2탄으로 만든 한국어 타로 웹앱이에요. 운세를 고르고 카드를 옆으로 넘기며 직접 뽑아 스프레드에 놓은 뒤, 한 장씩 뒤집고 흑서방의 해석과 점수, 운때를 봐요. 1909년 라이더 웨이트 78장, 정방향·역방향. 남색 밤하늘에 금색 글씨. tarot reading app.">
+  <meta name="theme-color" content="#0a0c1a">
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="흑서방타로">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tarot/tarot.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- 1. 첫 화면 -->
+  <main id="s-home" class="scr">
+    <a class="link back-app" id="back-app" href="index.html" hidden>← 흑서방 처음으로</a>
+    <header class="brand">
+      <img src="icons/icon192.png" alt="" width="46" height="46">
+      <div><h1 id="title">흑서방타로</h1><p id="tagline">뽑는 손끝에 답이 있어요</p></div>
+    </header>
+    <div class="who" id="who" hidden></div>
+    <div class="fan" aria-hidden="true"><i class="back"></i><i class="back"></i><i class="back"></i><i class="back"></i><i class="back"></i></div>
+    <h2 class="ask">무엇이 궁금해서 오셨어요?</h2>
+    <div id="themes" class="themes"></div>
+    <section id="recent" hidden><h3>최근 본 타로</h3><div id="recent-list"></div></section>
+    <p class="foot">카드 그림은 1909년 라이더 웨이트 타로예요. 재미와 참고로 즐겨 주시고, 중요한 결정은 스스로 판단해 주세요.</p>
+  </main>
+
+  <!-- 2. 뽑기 전 -->
+  <main id="s-prep" class="scr" hidden>
+    <button class="link" data-go="home">← 처음으로</button>
+    <h2 class="big" id="prep-name"></h2>
+    <p class="sub" id="prep-sub"></p>
+    <div class="spread" id="prep-spread"></div>
+    <ol id="prep-list"></ol>
+    <form id="prep-form" autocomplete="off">
+      <label for="in-me">내 이름 <small>(선택)</small></label><input id="in-me" maxlength="10" placeholder="홍길동">
+      <div id="f-you"><label for="in-you">그 사람 이름이나 별명 <small>(선택)</small></label><input id="in-you" maxlength="10" placeholder="성춘향"></div>
+      <div id="f-ab"><label for="in-a">첫 번째 길</label><input id="in-a" maxlength="12" placeholder="예: 이직한다"><label for="in-b">두 번째 길</label><input id="in-b" maxlength="12" placeholder="예: 남는다"></div>
+      <div id="f-wish"><label for="in-wish">마음에 품은 말 <small>(선택, 이 기기에만 남아요)</small></label><input id="in-wish" maxlength="60" placeholder="예: 봄에는 꼭 합격하게 해 주세요"></div>
+      <button class="pray">비나이다, 비나이다</button>
+    </form>
+  </main>
+
+  <!-- 3. 뽑기 -->
+  <main id="s-pick" class="scr full" hidden>
+    <div class="bar"><button class="link" data-go="home">← 그만하기</button><span id="pick-count"></span></div>
+    <div class="words"><p id="pick-pray"></p><p id="pick-ask" aria-live="polite"></p></div>
+    <div class="spread" id="pick-spread"></div>
+    <div class="deckwrap">
+      <div id="deck" tabindex="0" role="listbox" aria-label="카드 더미. 좌우로 넘겨 고르세요"></div>
+    </div>
+    <div class="where" id="where">
+      <input type="range" id="pos" min="1" max="78" value="40" aria-label="카드 더미에서의 위치">
+      <div class="ends"><span>처음</span><b id="pos-text"></b><span>끝</span></div>
+    </div>
+    <div class="pickbar">
+      <button id="prev" class="round" aria-label="이전 카드">‹</button>
+      <button id="take" class="pray">이 카드로 할게요</button>
+      <button id="next" class="round" aria-label="다음 카드">›</button>
+    </div>
+    <div class="subbar"><button id="undo" class="link">↩ 방금 고른 카드 취소</button><button id="auto" class="link">나머지는 흑서방이 뽑기</button></div>
+  </main>
+
+  <!-- 4. 뒤집기 -->
+  <main id="s-flip" class="scr full" hidden>
+    <div class="bar"><button class="link" data-go="home">← 처음으로</button><span id="flip-name"></span></div>
+    <div class="spread large" id="flip-spread"></div>
+    <div id="flip-info" class="info" aria-live="polite"></div>
+    <div class="flipbar"><button id="flip" class="pray"></button><button id="flip-all" class="link center">한 번에 모두 뒤집기</button></div>
+  </main>
+
+  <!-- 5. 해석 -->
+  <main id="s-read" class="scr wide" hidden></main>
+
+  <script src="lib/platform.js"></script>
+  <script src="lib/ref.js"></script>
+  <script src="lib/engine.js"></script>
+  <script src="lib/api.js"></script>
+  <script src="lib/prompts.js"></script>
+  <script src="lib/local.js"></script>
+  <script src="tarot/deck.js"></script>
+  <script src="tarot/themes.js"></script>
+  <script src="tarot/reading.js"></script>
+  <script src="tarot/story.js"></script>
+  <script src="tarot/combo.js"></script>
+  <script src="tarot/tarot.js"></script>
+</body>
+</html>

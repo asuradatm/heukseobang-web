@@ -133,3 +133,24 @@ button { font-family: inherit; }
 .person .chips button { padding: 5px 9px; font-size: 11.5px; }
 .person input[type=text] { padding: 8px 10px; }
 .person select { padding: 7px 4px; }
+
+/* 진입 화면 */
+.home-ask { font-family: 'Gowun Batang', serif; font-size: 21px; text-align: center; margin: 14px 0 16px; }
+.door { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; min-height: 116px; cursor: pointer; transition: border-color .2s, transform .15s; }
+.door:hover { border-color: var(--gold); } .door:active { transform: scale(.985); }
+.door:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.door b { display: block; font-family: 'Gowun Batang', serif; font-size: 23px; color: var(--gold2); }
+.door small { font-size: 13.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.door.both { background: linear-gradient(135deg, rgba(217,178,111,.24), rgba(139,124,255,.2)), var(--bg2); border-color: var(--gold); }
+.door.both small { color: #d5d3e6; }
+.art { position: relative; flex: 0 0 96px; height: 88px; }
+.orb { position: absolute; left: 14px; top: 10px; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font: 700 34px/1 'Gowun Batang', serif; color: #fff; background: radial-gradient(circle at 35% 30%, #ff8a96, #e02a44 55%, #8f0f22); box-shadow: inset -6px -8px 14px rgba(0,0,0,.35), inset 5px 6px 11px rgba(255,255,255,.18); }
+.tcard { position: absolute; left: 14px; top: 3px; width: 47px; height: 82px; border-radius: 5px; border: 1px solid var(--gold); transform: rotate(-9deg); background: url(icons/icon48.png) center / 58% no-repeat, repeating-conic-gradient(rgba(217,178,111,.2) 0 3deg, transparent 3deg 15deg), #0a0c1a; box-shadow: inset 0 0 0 2px #0a0c1a, inset 0 0 0 3px rgba(217,178,111,.6), 0 5px 14px rgba(0,0,0,.5); }
+.tcard.two { left: 40px; transform: rotate(9deg); }
+.both .orb { left: 0; } .both .tcard.two { left: 46px; }
+.form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.form-head b { font-family: 'Gowun Batang', serif; font-size: 17px; color: var(--gold2); }
+.back-home { background: none; border: 0; color: var(--muted); font-size: 13px; min-height: 36px; cursor: pointer; }
+.back-home:hover { color: var(--gold2); }
+.combo-tip { margin-bottom: 10px; font-size: 13px; color: #b9a8ff; }
+html.app body.popup .door { min-height: 128px; } html.app body.popup .door b { font-size: 25px; } html.app body.popup .door small { font-size: 14.5px; } html.app body.popup .back-home { font-size: 14px; min-height: 44px; }
