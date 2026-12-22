@@ -124,8 +124,8 @@ const Reading = (() => {
       cards.forEach((c, i) => {
         const h = base[i] + (c.suit === 'm' ? c.n : c.n - 1) % 6, h2 = h + 1;
         const ap = x => `${x < 12 ? '오전' : '오후'} ${x % 12 || 12}시`;
-        put(c === best ? '가장 좋은 때' : c === worst && c.score < 70 ? '조심할 때' : '흘러가는 때', c, { s: today, e: today, label: `${ap(h)} ~ ${ap(h2)}`, why: `${c.pos.l} 여섯 시간을 ${c.name}의 숫자로 세었어요.` }, colorTone(c.score),
-          c === best ? '중요한 연락, 부탁, 결정은 이때 하세요.' : c.score < 70 ? '말과 결제를 한 박자 늦추세요.' : '하던 일을 이어 가기 좋은 시간이에요.');
+        put(c === best ? (c.score < 72 ? '그나마 편안한 때' : '가장 좋은 때') : c === worst && c.score < 70 ? '조심할 때' : '흘러가는 때', c, { s: today, e: today, label: `${ap(h)} ~ ${ap(h2)}`, why: `${c.pos.l} 여섯 시간을 ${c.name}의 숫자로 세었어요.` }, colorTone(c.score),
+          c === best ? (c.score < 72 ? '꼭 해야 할 연락이나 결정이 있다면 이때가 나아요.' : '중요한 연락, 부탁, 결정은 이때 하세요.') : c.score < 70 ? '말과 결제를 한 박자 늦추세요.' : '하던 일을 이어 가기 좋은 시간이에요.');
       });
     } else if (th.year) {
       const Y = themeYear(today);
@@ -171,7 +171,7 @@ const Reading = (() => {
       const q = [...axes].sort((a, b) => b.score - a.score);
       para.push(`계절로 보면 ${J.i(q[0].name)} ${q[0].score}점으로 가장 밝고 ${J.i(q[3].name)} ${q[3].score}점으로 가장 조용해요. ${best.pos.l}의 ${J.i(best.full)} 한 해의 꼭대기이고, ${worst.pos.l}의 ${J.eun(worst.full)} 쉬어 가라는 표시예요.`);
     } else para.push(`처음 자리의 ${J.ro(first.full)} 시작해 ‘${end.pos.l}’ 자리의 ${J.ro(end.full)} 이어져요. ‘${first.key.split(', ')[0]}’에서 ‘${end.key.split(', ')[0]}’까지, ${diff >= 8 ? '갈수록 밝아지는 흐름이에요. 지금 힘들어도 뒤로 갈수록 풀려요.' : diff <= -8 ? '처음의 기세가 뒤로 갈수록 가라앉는 흐름이에요. 초반에 욕심내지 말고 힘을 아껴 두세요.' : total < 67 ? '비슷한 무게가 이어지는 흐름이에요. 같은 방법을 되풀이하지 말고 한 가지만 바꿔 보세요.' : '큰 굴곡 없이 이어지는 흐름이에요. 하던 대로 꾸준히 가는 게 가장 좋은 방법이에요.'}`);
-    if (!th.year) para.push(`기댈 곳은 ‘${best.pos.l}’ 자리의 ${J.ye(best.full)}. ${best.mean_} 반대로 살펴야 할 곳은 ‘${worst.pos.l}’ 자리의 ${J.ye(worst.full)}. ${worst.mean_}`);
+    if (!th.year) para.push((best.score < 72 ? `이번 판에는 기댈 카드보다 돌봐야 할 카드가 많아요. 그중 부담이 가장 가벼운 곳은 ‘${best.pos.l}’ 자리의 ${J.ye(best.full)}. ` : `기댈 곳은 ‘${best.pos.l}’ 자리의 ${J.ye(best.full)}. `) + `${best.mean_} ` + (best.score < 72 ? '가장 먼저 살펴야 할 곳은' : worst.score >= 72 ? '크게 걱정할 카드는 없지만, 굳이 살핀다면' : '반대로 살펴야 할 곳은') + ` ‘${worst.pos.l}’ 자리의 ${J.ye(worst.full)}. ${worst.mean_}`);
     const hi = when.find(w => w.tone === 'high'), lo = when.find(w => w.tone === 'low');
     if (hi) para.push(`때를 묻는다면 ${J.eul(hi.date)} 보세요. ${hi.c.name}의 기운이 가장 실리는 때예요.${lo ? ` ${lo.date}에는 한 걸음 쉬어 가는 게 좋아요.` : ''}`);
     para.push(fill(th.close[band], st));
@@ -186,7 +186,7 @@ const Reading = (() => {
     const low = sorted.filter(c => c.score < 72).slice(-3).reverse();
     const few = suits.filter(s => s.k !== 'm').sort((a, b) => a.cnt - b.cnt)[0];
     const tips = { do: [...new Set([act[best.suit], advice(best), advice(end), act[few.k]].filter(Boolean))].slice(0, 3), dont: (low.length ? low : [worst]).map(c => [c.key, c.pos.l]) };
-    const tags = [verdict, ...new Set([best.key.split(', ')[0], end.key.split(', ')[0], worst !== end && worst !== best ? `${worst.key.split(', ')[0]} 주의` : null].filter(Boolean))].slice(0, 4);
+    const tags = [verdict, ...new Set([best.key.split(', ')[0] + (best.score < 66 ? ' 주의' : ''), end !== best ? end.key.split(', ')[0] : null, worst !== end && worst !== best ? `${worst.key.split(', ')[0]} 주의` : null].filter(Boolean))].slice(0, 4);
     return { flowStart: th.year ? new Date(themeYear(today), 0, 1) : new Date(today.getFullYear(), today.getMonth(), 1), wins: cards.map(c => windowOf(c, today)), th, today, cards, total, band, verdict, axes, best, worst, end, suits, shape, topCols, cols, lines, when, flow, flowTitle, flowNote, para, tips, lucky, tags, title: th.titles[band], COLOR, colorTone, year: themeYear(today) };
   }
   // AI 풀이용: 판을 글로

@@ -225,7 +225,7 @@ const Deep = (() => {
     const C = R.cards, W = R.th.ab ? (R.axes[0].score >= R.axes[1].score ? R.axes[0].name : R.axes[1].name) : '';
     const answer = ANS[gk][R.total >= 78 ? 0 : R.total >= 67 ? 1 : 2].replace('{W}', W);
     const lines = C.map((c, i) => ({
-      scene: (c.pos.role === 'block' ? (c.score >= 78 ? '걸림돌이라기보다 이런 모습이에요. ' : '생활 속에서는 이렇게 나타나요. ') : c.pos.role === 'end' ? '앞날에는 이런 장면이 그려져요. ' : '') + scene(c),
+      scene: (c.pos.role === 'block' ? (c.score >= 78 ? '걸림돌이라기보다 이런 모습이에요. ' : '생활 속에서는 이렇게 나타나요. ') : c.pos.role === 'end' ? (R.th.id === 'today' ? '하루 끝에는 이런 모습이 그려져요. ' : R.th.year ? '한 해 끝에는 이런 모습이 그려져요. ' : R.th.house ? '앞으로 1년은 이런 모습으로 그려져요. ' : '앞날에는 이런 장면이 그려져요. ') : '') + scene(c),
       link: i && !R.th.year && !R.th.ab ? link(C[i - 1], c) : ''
     }));
     // 같은 말이 되풀이되지 않게

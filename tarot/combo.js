@@ -78,7 +78,7 @@ const Combo = (() => {
       return `사주와 카드가 함께 밀어주는 곳은 ${J.wa(q[0].l)} ${J.ye(q[1].l)}. 둘 다 조용한 곳은 ${J.ro(q[11].l)}, 가장 먼저 돌봐야 해요. ${J.eun(gap.l)} ${gap.saju > gap.card ? '타고난 복에 비해 지금 덜 쓰고 있는 영역이에요. 조금만 신경 쓰면 금방 올라와요.' : '타고난 것보다 지금 애쓰고 있는 영역이에요. 스스로를 칭찬해 주세요.'}`; })();
     const last = good[0]
       ? `정리하면, ${J.eun(name)} ${good[0].date}에 움직이는 게 가장 좋아요.${good[0].days.length ? ` 날짜까지 고른다면 ${good[0].days[0].replace(' 귀인날', '')}, ${good[0].days[0].includes('귀인날') ? '귀인이 드는 날이에요.' : `${EL[yong]} 기운이 드는 날이에요.`}` : ''} ${both === 3 ? '그때까지는 힘을 모으세요.' : '그 전에는 준비를, 그 뒤에는 거두기를 하세요.'}`
-      : `정리하면, 오늘은 ${R.when.find(w => w.tag === '가장 좋은 때')?.date || '마음 편한 시간'}에 힘을 쓰세요.`;
+      : `정리하면, 오늘은 ${R.when.find(w => /^(가장 좋은|그나마 편안한) 때/.test(w.tag))?.date || '마음 편한 시간'}에 힘을 쓰세요.`;
     return { ...S, D, total, title, gist, fill, lackTxt, months, when: [...good, ...bad].sort((x, y) => x.a - y.a), top: good[0], today, areas, areaTxt, last, yong, me, EL, KO };
   }
   return { saju, build };
