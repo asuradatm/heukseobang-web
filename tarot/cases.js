@@ -53,7 +53,7 @@ const Cases = (() => {
       ['직장에서 만난 사이라면', 'now', ['믿음이 쌓여 있어요. 부탁할 일이 있다면 지금 꺼내 보세요.', '일 이야기만 오가서 서로를 잘 몰라요. 커피 한 잔이 메일 열 통보다 나아요.', '감정을 섞지 않는 편이 좋아요. 중요한 이야기는 글로 남겨 두세요.']],
       ['오래된 친구라면', 'help', ['시간이 지나도 변함없는 사이예요. 먼저 연락하면 크게 반가워해요.', '사는 모습이 달라져 할 말이 줄었어요. 옛이야기보다 요즘 관심사를 물어보세요.', '한쪽만 애쓰는 느낌이 들 수 있어요. 잠시 쉬어도 끊어지지 않을 사이인지 지켜보세요.']],
       ['새로 알게 된 사이라면', 'end', ['좋은 인연으로 이어질 수 있어요. 작은 약속을 잘 지키면 금세 가까워져요.', '아직은 서로를 알아 가는 때예요. 비밀 이야기는 조금 뒤로 미루세요.', '처음부터 너무 가까이 오는 사람은 천천히 보세요. 돈이나 서명을 부탁하면 거절하세요.']]] };
-  const KEY = { love: 'love', marry: 'marry', again: 'again', meet: 'meet', money: 'money', invest: 'money', work: 'work', abroad: 'work', boss: 'people', friend: 'people', parent: 'family', sibling: 'family', child: 'family' };
+  const KEY = { love: 'love', marry: 'marry', again: 'again', meet: 'meet', money: 'money', invest: 'money', boss: 'people', friend: 'people', parent: 'family', sibling: 'family', child: 'family' };
   const IDX = { love: { now: 0, you: 1, mid: 2, end: 4 }, marry: { now: 0, help: 2, end: 3 }, again: { now: 3, you: 2, mid: 5 }, meet: { now: 0, you: 1, block: 3 }, money: { now: 0, help: 1, end: 4 }, work: { now: 0, help: 3, end: 4 } }, ONE = { now: 0, block: 1, help: 2, end: 3 };
 
   function build(R) {
